@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>你好，我是 Gecko ✿ 自我介紹</title>
+  <meta name="description" content="個人自我介紹網站 — 關於我、作品、學業、技能與聯絡方式" />
+  <link rel="stylesheet" href="liquid-glass/glass.css" />
+  <style>
+    :root {
+      --cream: #fffaf3;
+      --ink: #4b3b52;
+      --muted: #8a7d92;
+      --pink: #ff8fb1;
+      --pink-soft: #ffe4ee;
+      --purple: #a78bfa;
+      --purple-soft: #efe8ff;
+      --mint: #68d3b0;
+      --mint-soft: #e2f8ef;
+      --yellow: #ffd36e;
+      --yellow-soft: #fff3d6;
+      --blue: #79c6f2;
+      --blue-soft: #e6f5ff;
+      --border: #f2e2ea;
+      --shadow: 0 12px 30px rgba(180, 130, 160, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Arial Rounded MT Bold", system-ui, sans-serif;
+      color: var(--ink);
+      background-color: var(--cream);
+      background-image: radial-gradient(#f7dfe8 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, 90%); margin: 0 auto; }
+
+    /* ---------- Liquid Glass 微調 ---------- */
+    .glass-container { isolation: isolate; box-shadow: none !important; }
+    .glass-button { box-shadow: none !important; }
+    .glass-container canvas,
+    .glass-button canvas { box-shadow: none !important; }
+    .glass-container::after {
+      content: "";
+      position: absolute; inset: 0;
+      border-radius: inherit;
+      border: 1.5px solid rgba(255, 255, 255, .75);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glass-button-text {
+      font-family: inherit;
+      font-weight: 900;
+      color: var(--ink);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, .55);
+    }
+    .glass-button::before,
+    .nav-glass::before,
+    .glass-badge::before {
+      content: "";
+      position: absolute; inset: 0;
+      border-radius: inherit;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .glass-button::before {
+      background: linear-gradient(135deg, rgba(255, 143, 177, .42), rgba(167, 139, 250, .28));
+    }
+    .glass-button.mint-glass::before {
+      background: linear-gradient(135deg, rgba(104, 211, 176, .42), rgba(121, 198, 242, .28));
+    }
+    .glass-button.to-top-glass::before {
+      background: linear-gradient(135deg, rgba(255, 143, 177, .45), rgba(255, 211, 110, .4));
+    }
+    .glass-button::after {
+      content: "";
+      position: absolute; inset: 0;
+      border-radius: inherit;
+      border: 1.5px solid rgba(255, 255, 255, .85);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .nav-glass::before { background: linear-gradient(90deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .22)); }
+    .glass-badge::before { background: linear-gradient(135deg, rgba(255, 211, 110, .5), rgba(255, 255, 255, .3)); }
+    .nav-glass { padding: 4px 12px !important; gap: 0 !important; }
+    .nav-glass .nav-links { position: relative; z-index: 1; }
+    .glass-badge-text { position: relative; z-index: 1; font-size: .78rem; font-weight: 800; padding: 0 6px; white-space: nowrap; }
+    .cta-glass { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .to-top-glass { position: fixed; right: 22px; bottom: 22px; z-index: 60; opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .3s ease; transform: translateY(12px) rotate(-6deg); }
+    .to-top-glass.visible { opacity: 1; pointer-events: auto; transform: translateY(0) rotate(-6deg); }
+    .to-top-glass .glass-button-text { color: var(--pink); font-size: 1.3rem !important; }
+
+    /* ---------- Nav ---------- */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(100deg, rgba(255, 228, 238, .72), rgba(255, 243, 214, .65), rgba(239, 232, 255, .72));
+      border-bottom: 2px dashed var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; gap: 16px; }
+    .logo { font-weight: 900; font-size: 1.05rem; white-space: nowrap; }
+    .logo .dot { color: var(--pink); }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-links a {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .nav-links a:hover { background: var(--pink-soft); color: var(--ink); transform: rotate(-3deg); }
+
+    /* ---------- Hero ---------- */
+    header {
+      position: relative;
+      overflow: hidden;
+      padding: 54px 0 40px;
+      background:
+        radial-gradient(35% 45% at 8% 18%, rgba(255, 211, 110, .35), transparent 70%),
+        radial-gradient(40% 50% at 92% 12%, rgba(167, 139, 250, .25), transparent 70%),
+        radial-gradient(40% 40% at 70% 90%, rgba(104, 211, 176, .2), transparent 70%);
+    }
+    .deco { position: absolute; pointer-events: none; user-select: none; }
+    .deco.a { top: 9%; left: 4%; font-size: 2.4rem; animation: float 5s ease-in-out infinite; }
+    .deco.b { top: 16%; right: 5%; font-size: 2rem; animation: float 6s ease-in-out infinite reverse; }
+    .deco.c { bottom: 12%; left: 45%; font-size: 1.8rem; animation: float 4.5s ease-in-out infinite; }
+    .deco.d { top: 46%; right: 47%; font-size: 1.4rem; color: var(--pink); animation: spin 12s linear infinite; }
+
+    .hero { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 42px; position: relative; z-index: 1; }
+
+    .avatar {
+      width: 92px; height: 92px;
+      border-radius: 32px;
+      display: grid; place-items: center;
+      font-size: 2.6rem; font-weight: 900;
+      background: var(--pink-soft);
+      border: 3px solid var(--pink);
+      box-shadow: 6px 6px 0 var(--pink);
+      transform: rotate(-6deg);
+      margin-bottom: 20px;
+      animation: wobble 4s ease-in-out infinite;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: var(--yellow-soft);
+      border: 2px solid var(--yellow);
+      font-size: .84rem;
+      font-weight: 800;
+      color: #9a7500;
+      margin-bottom: 14px;
+      transform: rotate(-2deg);
+    }
+    h1 { font-size: clamp(2.2rem, 5.2vw, 3.6rem); line-height: 1.25; font-weight: 900; letter-spacing: -.02em; }
+    h1 .name {
+      position: relative;
+      isolation: isolate;
+      color: var(--pink);
+      white-space: nowrap;
+    }
+    h1 .name::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -4px;
+      height: 9px;
+      background: var(--yellow);
+      border-radius: 999px;
+      opacity: .65;
+      z-index: -1;
+    }
+    .h1-line2 { display: block; font-size: .84em; white-space: nowrap; margin-top: 4px; }
+    .wave { display: inline-block; animation: wave 2.5s ease-in-out infinite; transform-origin: 70% 70%; }
+    .subtitle { margin: 18px 0 22px; max-width: 480px; color: var(--muted); font-size: 1.02rem; }
+    .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .95rem;
+      border: 2px solid var(--ink);
+      background: #fff;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .btn:hover { transform: translate(-2px, -2px) rotate(-2deg); box-shadow: 6px 6px 0 var(--ink); }
+    .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+    .btn.pink { background: var(--pink); }
+    .btn.mint { background: var(--mint); }
+    .btn.lilac { background: var(--purple-soft); }
+
+    /* ---------- Work showcase on first screen ---------- */
+    .showcase {
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 34px;
+      padding: 22px;
+      box-shadow: 10px 10px 0 var(--purple-soft), var(--shadow);
+      transform: rotate(1deg);
+    }
+    .showcase-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 10px; }
+    .showcase-head h2 { font-size: 1.2rem; font-weight: 900; }
+    .showcase-head .sticker {
+      background: var(--mint-soft);
+      border: 2px solid var(--mint);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: .78rem;
+      font-weight: 800;
+      transform: rotate(4deg);
+      white-space: nowrap;
+    }
+    .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .work {
+      display: block;
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 14px;
+      min-height: 122px;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .work:nth-child(1) { background: var(--yellow-soft); transform: rotate(-2deg); }
+    .work:nth-child(2) { background: var(--blue-soft); transform: rotate(1.5deg); }
+    .work:nth-child(3) { background: var(--pink-soft); transform: rotate(1deg); }
+    .work:nth-child(4) { background: var(--mint-soft); transform: rotate(-1.5deg); }
+    .work:hover { transform: translateY(-5px) rotate(0deg); box-shadow: 6px 8px 0 var(--ink); }
+    .work .emoji { font-size: 1.7rem; display: block; line-height: 1.2; }
+    .work h3 { font-size: .95rem; font-weight: 900; margin: 6px 0 2px; }
+    .work p { font-size: .76rem; color: var(--muted); font-weight: 600; }
+    .work .go { font-size: .72rem; font-weight: 800; color: var(--pink); }
+    .showcase-foot { margin-top: 14px; font-size: .82rem; color: var(--muted); text-align: center; }
+    .showcase-foot a { color: var(--pink); font-weight: 800; border-bottom: 2px dashed var(--pink); }
+    .tape {
+      position: absolute;
+      top: -14px; left: 42%;
+      width: 92px; height: 26px;
+      background: rgba(255, 211, 110, .75);
+      border: 1px solid rgba(180, 140, 60, .25);
+      transform: rotate(-4deg);
+      border-radius: 3px;
+    }
+
+    /* ---------- Sections ---------- */
+    section { padding: 76px 0; }
+    .section-head { margin-bottom: 30px; }
+    .kicker {
+      display: inline-block;
+      background: var(--purple-soft);
+      border: 2px solid var(--purple);
+      border-radius: 999px;
+      padding: 2px 14px;
+      font-size: .76rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      transform: rotate(-2deg);
+    }
+    h2.title { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 900; margin-top: 10px; }
+
+    .card {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 6px 6px 0 var(--ink);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+    .card:hover { transform: translateY(-5px) rotate(-1deg); box-shadow: 9px 10px 0 var(--ink); }
+    .card h3 { margin-bottom: 8px; font-weight: 900; }
+    .card p { color: var(--muted); font-size: .95rem; }
+    .card .icon { font-size: 1.9rem; display: block; margin-bottom: 12px; }
+
+    .grid { display: grid; gap: 20px; }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .grid.two { grid-template-columns: repeat(2, 1fr); }
+
+    .about-box { position: relative; }
+    .about-text { max-width: 800px; font-size: 1.05rem; }
+    .about-text strong { color: var(--pink); }
+    .about-note {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 8px 18px;
+      background: var(--yellow-soft);
+      border: 2px dashed var(--yellow);
+      border-radius: 16px;
+      font-size: .9rem;
+      font-weight: 700;
+      transform: rotate(1deg);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 16px;
+      margin: 5px 8px 5px 0;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: #fff;
+      box-shadow: 3px 3px 0 var(--ink);
+      font-size: .86rem;
+      font-weight: 800;
+    }
+
+    .timeline { border-left: 3px dashed var(--pink); padding-left: 28px; }
+    .timeline-item { position: relative; padding-bottom: 28px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: "★";
+      position: absolute; left: -42px; top: 0;
+      width: 26px; height: 26px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: var(--pink-soft);
+      border: 2px solid var(--pink);
+      color: var(--pink);
+      font-size: .8rem;
+    }
+    .timeline-item .date { color: var(--pink); font-size: .84rem; font-weight: 900; }
+    .timeline-item h3 { margin: 2px 0 6px; font-weight: 900; }
+    .timeline-item p { color: var(--muted); }
+
+    .more-works { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); }
+    .mini {
+      display: block;
+      padding: 18px;
+      border: 2px dashed var(--ink);
+      border-radius: 20px;
+      background: #fff;
+      font-weight: 800;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .mini:hover { transform: rotate(-2deg) scale(1.02); background: var(--pink-soft); }
+    .mini .emoji { font-size: 1.5rem; }
+    .mini small { display: block; color: var(--muted); font-weight: 600; }
+
+    /* ---------- 畫廊 ---------- */
+    .art-intro { max-width: 780px; color: var(--muted); margin-bottom: 26px; }
+    .art-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .art-card {
+      position: relative;
+      border: 2px solid var(--ink);
+      border-radius: 26px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 6px 6px 0 var(--ink);
+      cursor: zoom-in;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .art-card.wide { grid-column: 1 / -1; }
+    .art-card:nth-child(1) { transform: rotate(-1deg); }
+    .art-card:nth-child(2) { transform: rotate(1deg); }
+    .art-card:hover { transform: translateY(-6px) rotate(0deg); box-shadow: 10px 11px 0 var(--ink); }
+    .art-card img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+    .art-card.wide img { aspect-ratio: 16 / 9; }
+    .art-card figcaption {
+      position: absolute; left: 14px; bottom: 14px; z-index: 2;
+      background: rgba(255, 250, 243, .94);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: .84rem;
+      font-weight: 900;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .art-card figcaption small { color: var(--muted); font-weight: 600; margin-left: 6px; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100;
+      display: none; align-items: center; justify-content:center;
+      padding: 24px;
+      background: rgba(36, 26, 42, .82);
+      backdrop-filter: blur(10px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(92vw, 1200px);
+      max-height: 84vh;
+      border-radius: 20px;
+      border: 3px solid #fff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+    }
+    .lightbox .close {
+      position: absolute; top: 20px; right: 24px;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: #fff; border: 2px solid var(--ink);
+      font-size: 1.4rem; font-weight: 900; cursor: pointer;
+      display: grid; place-items: center;
+    }
+    .lightbox .cap {
+      position: absolute; bottom: 20px;
+      color: #fff; font-weight: 800; font-size: .95rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, .6);
+    }
+
+    /* ---------- Blender 360° 展示 ---------- */
+    .spin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .spin-card {
+      border: 2px solid var(--ink);
+      border-radius: 26px;
+      background: #fff;
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 18px;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .spin-card:nth-child(odd) { transform: rotate(-1deg); }
+    .spin-card:hover { transform: translateY(-6px) rotate(0deg); box-shadow: 10px 11px 0 var(--ink); }
+    .spin-stage {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #eeeae4;
+      aspect-ratio: 1 / 1;
+    }
+    .spin-stage img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .spin-badge {
+      position: absolute; left: 12px; top: 12px;
+      background: rgba(255, 250, 243, .94);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: .76rem;
+      font-weight: 900;
+      box-shadow: 2px 2px 0 var(--ink);
+      pointer-events: none;
+    }
+    .spin-card figcaption { margin-top: 14px; font-weight: 900; text-align: center; }
+    .spin-card figcaption small { display: block; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    .contact-box { text-align: center; }
+    .contact-box > p { margin: 0 0 22px; color: var(--muted); }
+    .contact-links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    footer {
+      border-top: 2px dashed var(--border);
+      padding: 26px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes wobble { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(-2deg); } }
+    @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(16deg); } 80% { transform: rotate(-8deg); } 90% { transform: rotate(12deg); } }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 34px; }
+      .intro, .showcase { min-width: 0; }
+      .showcase { transform: none; }
+      .grid.three, .grid.two, .more-works { grid-template-columns: 1fr; }
+      .nav-links a { padding: 5px 10px; font-size: .82rem; }
+      .deco { display: none; }
+    }
+    @media (max-width: 600px) {
+      .nav-inner { flex-wrap: wrap; gap: 8px; }
+      .nav-glass { width: 100%; }
+      .nav-links { justify-content: space-between; width: 100%; }
+      .nav-links a { padding: 4px 8px; font-size: .74rem; }
+      .work-grid { grid-template-columns: 1fr; }
+      .work { min-height: 96px; }
+      .showcase { padding: 16px; border-radius: 26px; }
+      .showcase-head { flex-wrap: wrap; }
+      .showcase-head h2 { font-size: 1.05rem; }
+      .subtitle { font-size: .95rem; }
+      .art-grid { grid-template-columns: 1fr; }
+      .art-card img, .art-card.wide img { aspect-ratio: 4 / 3; }
+      .spin-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap nav-inner">
+      <div class="logo">✿ Gecko<span class="dot">.</span></div>
+      <div class="nav-links">
+        <a href="#works">作品</a>
+        <a href="#art">畫作</a>
+        <a href="#blender">3D</a>
+        <a href="#about">關於我</a>
+        <a href="#experience">經歷</a>
+        <a href="#skills">技能</a>
+        <a href="#contact">聯絡</a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="works">
+    <span class="deco a">☁️</span>
+    <span class="deco b">🍓</span>
+    <span class="deco c">✨</span>
+    <span class="deco d">✦</span>
+
+    <div class="wrap hero">
+      <div class="intro">
+        <div class="avatar">Y</div>
+        <span class="eyebrow">HI THERE! 很高興認識你</span>
+        <h1>我是 <span class="name">Gecko</span><span class="h1-line2">一個愛做東西的人 <span class="wave">👋</span></span></h1>
+        <p class="subtitle">
+          香港大學 BSc(I&T) 一年級，兼任英華女學校數學隊教練。
+          喜歡寫程式、玩數學，把腦中的小點子變成看得見的作品。
+        </p>
+        <div class="cta" id="hero-cta">
+          <a class="btn pink glass-fallback" href="#about">認識我 ♡</a>
+          <a class="btn mint glass-fallback" href="#contact">來聊聊天</a>
+        </div>
+      </div>
+
+      <div class="showcase">
+        <span class="tape"></span>
+        <div class="showcase-head">
+          <h2>🧺 我的作品小櫥窗</h2>
+          <span class="sticker" id="showcase-sticker">✦ 精選作品</span>
+        </div>
+        <div class="work-grid">
+          <a class="work" href="INTC1001/Neighbourhood_Go_.html" target="_blank" rel="noopener">
+            <span class="emoji">🗺️</span>
+            <h3>Neighbourhood Go</h3>
+            <p>社群探索互動小專案</p>
+            <span class="go">打開看看 →</span>
+          </a>
+          <a class="work" href="INTC1001/cartoon_characters.py" target="_blank" rel="noopener">
+            <span class="emoji">🧁</span>
+            <h3>Cartoon Characters</h3>
+            <p>Python 可愛角色繪圖</p>
+            <span class="go">打開看看 →</span>
+          </a>
+          <a class="work" href="INTC1201/solar_tracking_pulseV2.mp4" target="_blank" rel="noopener">
+            <span class="emoji">🪐</span>
+            <h3>Solar Tracking Pulse</h3>
+            <p>3D 光影動畫實驗</p>
+            <span class="go">播放影片 →</span>
+          </a>
+          <a class="work" href="YWGS_MathTeam/Polygon.html" target="_blank" rel="noopener">
+            <span class="emoji">📐</span>
+            <h3>數學互動工具</h3>
+            <p>Polygon / Sequence / Angle</p>
+            <span class="go">打開看看 →</span>
+          </a>
+        </div>
+        <p class="showcase-foot">還有更多小得意作在下面等你挖寶 → <a href="#more-works">看看全部</a></p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="wrap reveal about-box">
+        <div class="section-head">
+          <span class="kicker">ABOUT ME</span>
+          <h2 class="title">關於我這個人 ☺</h2>
+        </div>
+        <p class="about-text">
+          你好！我是一名在香港大學修讀 <strong>BSc(I&T)</strong> 的一年級學生，亦是<strong>英華女學校Math Team</strong>的Tutor。
+          我對資訊科技與數學同樣有熱情，喜歡把抽象的轉換成實際、有趣的成果——不論是寫程式、做專題，
+          還是帶領學生一起解開難題。<br /><br />
+          生在香港、長在香港，我習慣在快節奏的環境裡保持好奇，也不怕動手嘗試新東西。
+          歡迎找我聊技術、聊數學，或者純粹聊聊有甚麼好玩的點子！
+        </p>
+        <span class="about-note">✏️ 小提醒：姓名與連結都可以換成你自己的版本喔</span>
+      </div>
+    </section>
+
+    <section id="more-works">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <span class="kicker">MORE WORKS</span>
+          <h2 class="title">其他小的作品 🧸</h2>
+        </div>
+        <div class="more-works">
+          <a class="mini" href="3D_Star.py" target="_blank" rel="noopener">
+            <span class="emoji">⭐</span> 3D Star
+            <small>用 Python 畫出會轉的星星</small>
+          </a>
+          <a class="mini" href="AILT1001_Poster.html" target="_blank" rel="noopener">
+            <span class="emoji">🎨</span> AILT1001 Poster
+            <small>網頁版海報設計</small>
+          </a>
+          <a class="mini" href="YWGS_MathTeam/Sequence1.html" target="_blank" rel="noopener">
+            <span class="emoji">🔢</span> Sequence Explorer
+            <small>給數學隊的互動教材</small>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="art">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <span class="kicker">PROCREATE ART</span>
+          <h2 class="title">🎨 我的畫作</h2>
+        </div>
+        <p class="art-intro">
+          除了程式和數學，我也喜歡用 Procreate 畫畫。聖誕卡、夢幻風景、霓虹城市——
+          把腦海裡的畫面一筆一筆畫出來，是我最放鬆的時候。點一下放大看喔 ✨
+        </p>
+        <div class="art-grid">
+          <figure class="art-card wide" data-title="彩虹下的兩個人 · Procreate">
+            <img src="artwork/rainbow-angels.jpg" alt="彩虹與天使翅膀下的兩位女孩" loading="lazy" />
+            <figcaption>彩虹下的兩個人 <small>Procreate</small></figcaption>
+          </figure>
+          <figure class="art-card" data-title="聖夜讀書 · Procreate">
+            <img src="artwork/christmas-study.jpg" alt="戴聖誕帽的女孩在聖誕樹旁看書" loading="lazy" />
+            <figcaption>聖夜讀書 <small>Procreate</small></figcaption>
+          </figure>
+          <figure class="art-card" data-title="聖誕與小鹿 · Procreate">
+            <img src="artwork/christmas-reindeer.jpg" alt="女孩與小鹿在星空下慶祝聖誕" loading="lazy" />
+            <figcaption>聖誕與小鹿 <small>Procreate</small></figcaption>
+          </figure>
+          <figure class="art-card wide" data-title="霓虹城市 · Procreate">
+            <img src="artwork/neon-city.jpg" alt="女孩站在霓虹閃爍的未來城市高處" loading="lazy" />
+            <figcaption>霓虹城市 <small>Procreate</small></figcaption>
+          </figure>
+          <figure class="art-card wide" data-title="Be Merry and Shine · 聖誕卡">
+            <img src="artwork/shine-christmas.jpg" alt="寫有 Be merry and Shine 的聖誕卡插畫" loading="lazy" />
+            <figcaption>Be Merry and Shine <small>聖誕卡</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="blender">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <span class="kicker">BLENDER 3D</span>
+          <h2 class="title">🧊 我的 3D 小物</h2>
+        </div>
+        <p class="art-intro">
+          這些是我在 Blender 裡捏出來的小模型。把滑鼠移到作品上就會自動旋轉，
+          左右移動滑鼠更能自己控制角度，轉一圈看個清楚吧！
+        </p>
+        <div class="spin-grid">
+          <figure class="spin-card" data-frames="blender-spin/rabbit">
+            <div class="spin-stage">
+              <img src="blender-spin/rabbit/000.jpg" alt="藍色蝴蝶結兔子 3D 模型" loading="lazy" />
+              <span class="spin-badge">↻ 移動滑鼠旋轉</span>
+            </div>
+            <figcaption>藍結兔子 <small>Blender · 24 幀 360°</small></figcaption>
+          </figure>
+          <figure class="spin-card" data-frames="blender-spin/bear">
+            <div class="spin-stage">
+              <img src="blender-spin/bear/000.jpg" alt="毛茸茸小熊 3D 模型" loading="lazy" />
+              <span class="spin-badge">↻ 移動滑鼠旋轉</span>
+            </div>
+            <figcaption>毛茸小熊 <small>Blender · 24 幀 360°</small></figcaption>
+          </figure>
+          <figure class="spin-card" data-frames="blender-spin/magic_bottle">
+            <div class="spin-stage">
+              <img src="blender-spin/magic_bottle/000.jpg" alt="粉色魔法瓶 3D 模型" loading="lazy" />
+              <span class="spin-badge">↻ 移動滑鼠旋轉</span>
+            </div>
+            <figcaption>魔法瓶 <small>Blender · 24 幀 360°</small></figcaption>
+          </figure>
+          <figure class="spin-card" data-frames="blender-spin/snowman">
+            <div class="spin-stage">
+              <img src="blender-spin/snowman/000.jpg" alt="聖誕雪花球 3D 模型" loading="lazy" />
+              <span class="spin-badge">↻ 移動滑鼠旋轉</span>
+            </div>
+            <figcaption>聖誕雪花球 <small>Blender · 24 幀 360°</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <span class="kicker">MY JOURNEY</span>
+          <h2 class="title">一路走來的小足跡 👣</h2>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="date">2026 — 現在</div>
+            <h3>香港大學 · BSc(I&T) 一年級</h3>
+            <p>修讀資訊科技相關課程，探索程式設計、數據與計算背後的原理。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="date">現在</div>
+            <h3>英華女學校 · 數學隊教練</h3>
+            <p>帶領隊員準備比賽、訓練解題思維，也從教學相長中學到很多。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="date">持續進行</div>
+            <h3>自學與專題</h3>
+            <p>喜歡動手做小專案，把課堂所學應用到真實問題上。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <span class="kicker">MY SUPERPOWERS</span>
+          <h2 class="title">技能與興趣 ✨</h2>
+        </div>
+        <div class="grid three">
+          <div class="card">
+            <span class="icon">💻</span>
+            <h3>程式設計</h3>
+            <p>Python、網頁開發，以及把想法快速做成原型的樂趣。</p>
+          </div>
+          <div class="card">
+            <span class="icon">∑</span>
+            <h3>數學</h3>
+            <p>喜愛邏輯推理與解題，亦享受把數學分享給別人的過程。</p>
+          </div>
+          <div class="card">
+            <span class="icon">🌱</span>
+            <h3>持續學習</h3>
+            <p>保持好奇，願意嘗試新工具、新領域與不同的思考方式。</p>
+          </div>
+        </div>
+        <div style="margin-top:26px">
+          <span class="tag">Python</span>
+          <span class="tag">HTML / CSS</span>
+          <span class="tag">Problem Solving</span>
+          <span class="tag">Mathematics</span>
+          <span class="tag">Teaching</span>
+          <span class="tag">HKU</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap reveal contact-box">
+        <div class="section-head">
+          <span class="kicker">SAY HELLO</span>
+          <h2 class="title">來接觸我吧 💌</h2>
+        </div>
+        <p>有想法、問題，或者只是想打個招呼？歡迎隨時找我！</p>
+        <div class="contact-links">
+          <a class="btn pink" href="mailto:your.email@example.com">寄電郵 ✉</a>
+          <a class="btn lilac" href="#" target="_blank" rel="noopener">GitHub（待填）</a>
+          <a class="btn mint" href="#" target="_blank" rel="noopener">LinkedIn（待填）</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> Gecko · 用好奇心在 Hong Kong 製造 ♡</div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="作品放大預覽">
+    <button class="close" type="button" aria-label="關閉">×</button>
+    <img src="" alt="" />
+    <div class="cap"></div>
+  </div>
+
+  <script src="liquid-glass/html2canvas.min.js"></script>
+  <script src="liquid-glass/container.js"></script>
+  <script src="liquid-glass/button.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* 畫作燈箱 */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    const lightboxCap = lightbox.querySelector('.cap');
+    document.querySelectorAll('.art-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCap.textContent = card.dataset.title;
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox || event.target.classList.contains('close')) {
+        lightbox.classList.remove('open');
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') lightbox.classList.remove('open');
+    });
+
+    /* Blender 360° 旋轉展示 */
+    const SPIN_FRAMES = 24;
+    document.querySelectorAll('.spin-card').forEach(card => {
+      const base = card.dataset.frames;
+      const img = card.querySelector('img');
+      let frames = null;
+      let timer = null;
+      let index = 0;
+
+      const frameName = i => `${base}/${String(i).padStart(3, '0')}.jpg`;
+
+      function preload() {
+        if (frames) return;
+        frames = [];
+        for (let i = 0; i < SPIN_FRAMES; i++) {
+          const image = new Image();
+          image.src = frameName(i);
+          frames.push(image);
+        }
+      }
+
+      function show(i) {
+        const wrapped = (i + SPIN_FRAMES) % SPIN_FRAMES;
+        if (frames && frames[wrapped] && frames[wrapped].complete) {
+          img.src = frames[wrapped].src;
+        }
+      }
+
+      function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+      }
+
+      function startAuto() {
+        stop();
+        index = 0;
+        timer = setInterval(() => { show(index); index++; }, 80);
+      }
+
+      function followPointer(clientX) {
+        preload();
+        stop();
+        const rect = card.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        show(Math.round(ratio * (SPIN_FRAMES - 1)));
+      }
+
+      card.addEventListener('mouseenter', () => { preload(); startAuto(); });
+      card.addEventListener('mousemove', event => followPointer(event.clientX));
+      card.addEventListener('mouseleave', () => { stop(); img.src = frameName(0); });
+      card.addEventListener('touchstart', () => { preload(); startAuto(); }, { passive: true });
+      card.addEventListener('touchmove', event => {
+        if (event.touches[0]) followPointer(event.touches[0].clientX);
+      }, { passive: true });
+      card.addEventListener('touchend', () => { stop(); img.src = frameName(0); });
+    });
+
+    /* Liquid Glass JS — 導覽列 / 首頁按鈕 / 作品標籤 / 回到頂端 */
+    (function initLiquidGlass() {
+      try {
+        if (typeof html2canvas === 'undefined' || typeof Container === 'undefined' || typeof Button === 'undefined') return;
+        if (!document.createElement('canvas').getContext('webgl')) return;
+
+        window.glassControls = {
+          edgeIntensity: 0.012,
+          rimIntensity: 0.07,
+          blurRadius: 6,
+          edgeDistance: 0.18,
+          rimDistance: 0.9,
+          baseDistance: 0.1,
+          cornerBoost: 0.025,
+          rippleEffect: 0.08
+        };
+
+        // 1. 導覽列玻璃膠囊
+        const links = document.querySelector('.nav-links');
+        const navGlass = new Container({ type: 'pill', borderRadius: 26, tintOpacity: 0.26 });
+        navGlass.element.classList.add('nav-glass');
+        links.parentNode.insertBefore(navGlass.element, links);
+        navGlass.element.appendChild(links);
+        navGlass.updateSizeFromDOM();
+
+        // 2. 首頁 CTA 玻璃按鈕（保留原按鈕作 fallback）
+        const cta = document.getElementById('hero-cta');
+        cta.querySelectorAll('.glass-fallback').forEach(el => { el.style.display = 'none'; });
+        const ctaWrap = document.createElement('div');
+        ctaWrap.className = 'cta-glass';
+        cta.appendChild(ctaWrap);
+
+        const aboutBtn = new Button({
+          text: '認識我 ♡', size: 16, type: 'pill', tintOpacity: 0.38, warp: true,
+          onClick: () => document.getElementById('about').scrollIntoView({ behavior: 'smooth' })
+        });
+        const contactBtn = new Button({
+          text: '來聊聊天', size: 16, type: 'pill', tintOpacity: 0.32, warp: true,
+          onClick: () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })
+        });
+        contactBtn.element.classList.add('mint-glass');
+        ctaWrap.appendChild(aboutBtn.element);
+        ctaWrap.appendChild(contactBtn.element);
+
+        // 3. 作品櫥窗的玻璃標籤
+        const sticker = document.getElementById('showcase-sticker');
+        const badge = new Container({ type: 'pill', borderRadius: 18, tintOpacity: 0.4 });
+        badge.element.classList.add('glass-badge');
+        const badgeText = document.createElement('span');
+        badgeText.className = 'glass-badge-text';
+        badgeText.textContent = '✦ 精選作品';
+        badge.element.appendChild(badgeText);
+        sticker.parentNode.replaceChild(badge.element, sticker);
+        badge.updateSizeFromDOM();
+
+        // 4. 回到頂端玻璃圓鈕
+        const topBtn = new Button({
+          text: '↑', size: 18, type: 'circle', tintOpacity: 0.45, warp: true,
+          onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' })
+        });
+        topBtn.element.classList.add('to-top-glass');
+        document.body.appendChild(topBtn.element);
+        window.addEventListener('scroll', () => {
+          topBtn.element.classList.toggle('visible', window.scrollY > 500);
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+          Container.instances.forEach(instance => {
+            if (instance.updateSizeFromDOM) instance.updateSizeFromDOM();
+          });
+        }, { passive: true });
+
+        document.body.classList.add('glass-ready');
+      } catch (err) {
+        console.warn('Liquid glass effect unavailable, using CSS fallback.', err);
+      }
+    })();
+  </script>
+</body>
+</html>

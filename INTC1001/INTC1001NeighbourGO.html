@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neighbourhood Go!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#f9f6e8',
+            softGreen: '#96b85c',
+            darkGreen: '#6b8c38',
+            cardBg: '#fffbeb',
+          },
+          fontFamily: {
+            sans: ['system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .app-shadow {
+        box-shadow: 0 4px 14px rgba(130,155,80,0.12);
+      }
+      .round-xl {
+        border-radius: 22px;
+      }
+      .page { display: none; height: 100%; overflow-y: auto; }
+      .page.active { display: flex; flex-direction: column; }
+    }
+    body {
+      background-color: #f9f6e8;
+    }
+    /* 手機容器固定尺寸 + flex佈局，底部導航固定在最底 */
+    .phone-container {
+      width: 380px;
+      height: 720px;
+      background-color: #f9f6e8;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(130,155,80,0.12);
+      border: 6px solid white;
+      display: flex;
+      flex-direction: column;
+    }
+    .page-content {
+      flex: 1;
+      overflow-y: auto;
+    }
+    .bottom-nav {
+      flex-shrink: 0; /* 導航欄不會壓縮，固定在底部 */
+    }
+  </style>
+</head>
+<body class="cream min-h-screen flex justify-center items-center p-4">
+  <!-- 手機容器：固定寬高380×720，flex垂直佈局 -->
+  <div class="phone-container relative">
+
+    <!-- ========== 頁1：首頁（右上角天氣Alert ========== -->
+    <div id="page-home" class="page active">
+      <div class="page-content p-0">
+        <header class="p-5 flex justify-between items-center relative">
+          <div class="flex items-center gap-2">
+            <i class="fa fa-arrow-left text-xl"></i>
+            <h1 class="text-[22px] font-bold text-gray-800">Neighbourhood Go!</h1>
+          </div>
+          <!-- 右上角實時天氣卡片 -->
+          <div class="absolute top-3 right-3 bg-white/90 px-2 py-1.5 rounded-xl flex items-center gap-1.5 shadow-md cursor-pointer" onclick="switchPage('page-weather')">
+            <span>☀️</span>
+            <span class="text-sm font-medium">26°C 晴朗</span>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-[#e6efd9] overflow-hidden border-2 border-darkGreen flex items-center justify-center mt-8">👧</div>
+        </header>
+
+        <div class="mx-4 round-xl bg-[#e8f1d9] h-56 relative overflow-hidden app-shadow">
+          <div class="absolute inset-0 p-3">
+            <div class="w-full h-full bg-[#d8e9c5] round-xl flex items-center justify-center text-darkGreen text-lg"> <img src="neighbour_go_map.png" alt="社區地圖" class="w-full h-full object-cover"></div>
+            <div class="absolute top-3 left-3 bg-white/90 px-2 py-1 rounded-lg flex items-center gap-1">
+              <span class="text-darkGreen">✓</span>
+              <span>Token 120</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 mt-4 grid grid-cols-2 gap-3">
+          <div class="cardBg round-xl p-3 app-shadow">
+            <div class="h-16 bg-[#e8f1d9] round-lg mb-2 flex items-center justify-center">🌳</div>
+            <p class="text-sm text-center">今日任務：造訪公園</p>
+          </div>
+          <div class="cardBg round-xl p-3 app-shadow">
+            <div class="h-16 bg-[#e8f1d9] round-lg mb-2 flex items-center justify-center">🛤️</div>
+            <p class="text-sm text-center">主題路線：舊街散步</p>
+          </div>
+        </div>
+
+        <div class="px-4 mt-5 mb-4">
+          <button onclick="switchPage('page-park')" class="w-full py-4 bg-softGreen hover:bg-darkGreen text-white font-bold text-lg round-xl transition-all">
+            開始探索
+          </button>
+        </div>
+      </div>
+      <!-- 底部導航：固定在容器最底，不會跟內容滾動 -->
+      <nav class="bottom-nav p-3 grid grid-cols-4 gap-1 bg-white/40">
+        <div onclick="switchPage('page-home')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-home text-darkGreen text-xl"></i>
+          <p class="text-xs mt-1">首頁</p>
+        </div>
+        <div onclick="switchPage('page-vr-companion')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-map text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">地圖</p>
+        </div>
+        <div onclick="switchPage('page-reward')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-gift text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">獎勵</p>
+        </div>
+        <div onclick="switchPage('page-profile')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-user text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">我的</p>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ========== 頁2：社區公園打卡頁 ========== -->
+    <div id="page-park" class="page">
+      <div class="page-content p-0">
+        <header class="p-5 flex justify-between items-center">
+          <div class="flex items-center gap-2">
+            <i onclick="switchPage('page-home')" class="fa fa-arrow-left text-xl cursor-pointer"></i>
+            <h1 class="text-[22px] font-bold text-gray-800">社區公園</h1>
+          </div>
+          <i class="fa fa-refresh text-xl"></i>
+        </header>
+        <div class="mx-4 round-xl overflow-hidden app-shadow">
+          <div class="h-60 bg-[#d8e9c5] flex items-center justify-center">🌲 公園插圖</div>
+        </div>
+        <div class="mx-4 mt-4 cardBg round-xl p-4 app-shadow">
+          <div class="flex justify-between text-sm">
+            <span>興趣: 散步、閱讀、放鬆</span>
+            <span>最近打卡: 18人</span>
+          </div>
+          <div class="flex justify-between mt-3 items-center">
+            <span>完成任務獲得</span>
+            <span class="font-bold text-xl">20 Token</span>
+          </div>
+          <button class="w-full py-4 mt-4 bg-softGreen text-white font-bold text-lg round-xl">現場打卡</button>
+          <div class="grid grid-cols-2 gap-2 mt-4">
+            <div class="text-center py-2 bg-white/60 rounded-xl text-sm">📍適合獨自前來</div>
+            <div class="text-center py-2 bg-white/60 rounded-xl text-sm">🤝適合結伴</div>
+          </div>
+        </div>
+        <div class="mb-4"></div>
+      </div>
+      <nav class="bottom-nav p-3 grid grid-cols-4 gap-1 bg-white/40">
+        <div onclick="switchPage('page-home')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-home text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">首頁</p>
+        </div>
+        <div onclick="switchPage('page-vr-companion')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-map text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">地圖</p>
+        </div>
+        <div onclick="switchPage('page-reward')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-gift text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">獎勵</p>
+        </div>
+        <div onclick="switchPage('page-profile')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-user text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">我的</p>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ========== 頁3：Reward Store 獎勵商店 ========== -->
+    <div id="page-reward" class="page">
+      <div class="page-content p-0">
+        <header class="p-5 flex justify-between items-center">
+          <div>
+            <h1 class="text-[22px] font-bold text-gray-800">Neighbourhood Go!</h1>
+          </div>
+          <div class="font-semibold">Token 260</div>
+        </header>
+        <div class="mx-4">
+          <div class="w-full py-3 bg-softGreen text-white font-bold text-xl round-xl flex justify-between px-4 items-center">
+            獎勵商店
+            <i class="fa fa-leaf"></i>
+          </div>
+        </div>
+        <div class="px-4 mt-4 grid grid-cols-2 gap-4">
+          <div class="cardBg round-xl p-4 app-shadow text-center">
+            <div class="text-5xl mb-2">⛑️</div>
+            <p class="font-semibold">頭像裝飾<br/>頭盔: 30 Token</p>
+            <button class="w-full py-2 mt-3 bg-softGreen text-white rounded-xl">兌換</button>
+          </div>
+          <div class="cardBg round-xl p-4 app-shadow text-center">
+            <div class="text-5xl mb-2">🎫</div>
+            <p class="font-semibold">咖啡優惠券:<br/>80 Token</p>
+            <button class="w-full py-2 mt-3 bg-softGreen text-white rounded-xl">兌換</button>
+          </div>
+          <div class="cardBg round-xl p-4 app-shadow text-center">
+            <div class="text-5xl mb-2">⭐</div>
+            <p class="font-semibold">探索達人徽章:<br/>150 Token</p>
+            <button class="w-full py-2 mt-3 bg-softGreen text-white rounded-xl">兌換</button>
+          </div>
+          <div class="cardBg round-xl p-4 app-shadow text-center">
+            <div class="text-5xl mb-2">🎨</div>
+            <p class="font-semibold">社區貼紙組:<br/>60 Token</p>
+            <button class="w-full py-2 mt-3 bg-softGreen text-white rounded-xl">兌換</button>
+          </div>
+        </div>
+        <div class="mb-4"></div>
+      </div>
+      <nav class="bottom-nav p-3 grid grid-cols-4 gap-1 bg-white/40">
+        <div onclick="switchPage('page-home')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-home text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">首頁</p>
+        </div>
+        <div onclick="switchPage('page-vr-companion')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-map text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">地圖</p>
+        </div>
+        <div onclick="switchPage('page-reward')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-gift text-darkGreen text-xl"></i>
+          <p class="text-xs mt-1">獎勵</p>
+        </div>
+        <div onclick="switchPage('page-profile')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-user text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">我的</p>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ========== 頁4：個人資料頁 Profile ========== -->
+    <div id="page-profile" class="page">
+      <div class="page-content p-0">
+        <header class="p-5 flex justify-between items-center">
+          <i onclick="switchPage('page-home')" class="fa fa-arrow-left text-xl cursor-pointer"></i>
+          <h1 class="text-[22px] font-bold text-gray-800">Neighbourhood Go!</h1>
+          <div>
+            <i class="fa fa-ellipsis-h"></i>
+          </div>
+        </header>
+        <div class="px-4 text-center">
+          <div class="w-24 h-24 mx-auto rounded-full bg-[#e6efd9] border-2 border-darkGreen flex items-center justify-center text-4xl">👦</div>
+          <div class="mt-2 flex justify-center items-center gap-2">
+            <span class="text-xl font-bold">I&T Lover</span>
+            <span class="bg-amber-200 px-2 py-1 rounded-lg text-sm">Lv.6</span>
+          </div>
+          <p class="text-sm text-gray-600">社區新手</p>
+        </div>
+        <div class="mx-4 mt-4 cardBg round-xl p-4 app-shadow">
+          <div class="grid grid-cols-3 text-center">
+            <div>
+              <p class="text-sm text-gray-500">外出</p>
+              <p class="font-bold text-lg">12<span class="text-sm">次</span></p>
+            </div>
+            <div>
+              <p class="text-sm text-gray-500">造訪</p>
+              <p class="font-bold text-lg">8<span class="text-sm">個地點</span></p>
+            </div>
+            <div>
+              <p class="text-sm text-gray-500">行走</p>
+              <p class="font-bold text-lg">46<span class="text-sm">km</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="mx-4 mt-4">
+          <h3 class="font-bold text-lg">成就徽章</h3>
+          <div class="grid grid-cols-3 gap-3 mt-3">
+            <div class="cardBg p-3 round-xl text-center">🏅<p class="text-xs mt-1">首次打卡</p></div>
+            <div class="cardBg p-3 round-xl text-center">🏅<p class="text-xs mt-1">舊街探索</p></div>
+            <div class="cardBg p-3 round-xl text-center">🏅<p class="text-xs mt-1">結伴同行</p></div>
+          </div>
+        </div>
+        <div class="mb-4"></div>
+      </div>
+      <nav class="bottom-nav p-3 grid grid-cols-4 gap-1 bg-white/40">
+        <div onclick="switchPage('page-home')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-home text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">首頁</p>
+        </div>
+        <div onclick="switchPage('page-vr-companion')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-map text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">地圖</p>
+        </div>
+        <div onclick="switchPage('page-reward')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-gift text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">獎勵</p>
+        </div>
+        <div onclick="switchPage('page-profile')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-user text-darkGreen text-xl"></i>
+          <p class="text-xs mt-1">我的</p>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ========== 頁5：VR地圖 + 結伴漫步 同一頁面（地圖Tab） ========== -->
+    <div id="page-vr-companion" class="page">
+      <div class="page-content p-0">
+        <header class="p-5 flex justify-between items-center">
+          <i onclick="switchPage('page-home')" class="fa fa-arrow-left text-xl cursor-pointer"></i>
+          <h1 class="text-[24px] font-bold text-gray-800">VR地圖 & 結伴漫步</h1>
+          <div class="w-10 h-10 rounded-full bg-[#e6efd9] overflow-hidden border-2 border-darkGreen flex items-center justify-center">👦</div>
+        </header>
+        <p class="text-center text-gray-600 -mt-3">預覽景點，一同探索西灣</p>
+
+        <!-- VR地圖 區塊 -->
+        <div class="mx-4 mt-4 round-xl bg-[#d8e9c5] h-44 app-shadow flex items-center justify-center">
+          🗺️ 西灣VR地圖
+        </div>
+        <div class="px-4 mt-3 grid grid-cols-3 gap-3">
+          <div class="cardBg round-xl p-3 app-shadow text-center">
+            <div class="text-3xl">🌳</div>
+            <p class="mt-2 font-medium text-sm">掃描附近景點</p>
+          </div>
+          <div class="cardBg round-xl p-3 app-shadow text-center">
+            <div class="text-3xl">🗺️</div>
+            <p class="mt-2 font-medium text-sm">預覽路線</p>
+          </div>
+          <div class="cardBg round-xl p-3 app-shadow text-center">
+            <div class="text-3xl">🏯</div>
+            <p class="mt-2 font-medium text-sm">規劃行程</p>
+          </div>
+        </div>
+        <div class="px-4 mt-3">
+          <button class="w-full py-3 bg-softGreen hover:bg-darkGreen text-white font-bold rounded-xl transition-all">
+            開始VR預覽
+          </button>
+        </div>
+
+        <!-- 結伴漫步 區塊（同一頁下方） -->
+        <div class="mx-4 mt-5 cardBg round-xl p-4 app-shadow">
+          <h3 class="font-bold text-lg mb-2">🧑‍🤝‍🧑 結伴模式</h3>
+          <p class="text-sm text-gray-600 mb-3">尋找同伴，一起探索</p>
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-white/70 p-2 rounded-xl text-center">
+              <div class="text-2xl">🎁</div>
+              <p class="text-xs mt-1">配對夥伴</p>
+            </div>
+            <div class="bg-white/70 p-2 rounded-xl text-center">
+              <div class="text-2xl">📍</div>
+              <p class="text-xs mt-1">分享路線</p>
+            </div>
+            <div class="bg-white/70 p-2 rounded-xl text-center">
+              <div class="text-2xl">👥</div>
+              <p class="text-xs mt-1">一同打卡</p>
+            </div>
+          </div>
+          <button class="w-full py-3 mt-4 bg-softGreen hover:bg-darkGreen text-white font-bold rounded-xl transition-all">
+            開始結伴漫步
+          </button>
+        </div>
+        <div class="mb-4"></div>
+      </div>
+      <nav class="bottom-nav p-3 grid grid-cols-4 gap-1 bg-white/40">
+        <div onclick="switchPage('page-home')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-home text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">首頁</p>
+        </div>
+        <div onclick="switchPage('page-vr-companion')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-map text-darkGreen text-xl"></i>
+          <p class="text-xs mt-1">地圖</p>
+        </div>
+        <div onclick="switchPage('page-reward')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-gift text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">獎勵</p>
+        </div>
+        <div onclick="switchPage('page-profile')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-user text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">我的</p>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ========== 頁6：天氣監測頁 ========== -->
+    <div id="page-weather" class="page">
+      <div class="page-content p-0">
+        <header class="p-5 flex justify-between items-center">
+          <i onclick="switchPage('page-home')" class="fa fa-arrow-left text-xl cursor-pointer"></i>
+          <h1 class="text-[24px] font-bold text-gray-800">天氣監測模式</h1>
+          <i class="fa fa-refresh"></i>
+        </header>
+        <p class="text-center text-gray-600 -mt-3">聰明規劃你的探索行程</p>
+        <div class="mx-4 mt-4 cardBg round-xl p-4 app-shadow">
+          <div class="flex justify-around items-center text-5xl">
+            <span>☀️</span>
+            <span>🌧️</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 mt-4">
+            <div class="bg-[#e8f1d9] p-3 round-xl">
+              <p class="text-sm">今日 26℃ · 晴朗</p>
+            </div>
+            <div class="bg-[#dce8c8] p-3 round-xl text-center">
+              <p>適合短途散步</p>
+            </div>
+          </div>
+        </div>
+        <div class="px-4 mt-4 grid grid-cols-3 gap-3">
+          <div class="cardBg round-xl p-4 app-shadow text-center">
+            <div class="text-4xl">☀️</div>
+            <p class="mt-2 font-medium">查看紫外線指數</p>
+          </div>
+          <div class="cardBg round-xl p-4 app-shadow text-center">
+            <div class="text-4xl">🌧️</div>
+            <p class="mt-2 font-medium">避開大雨</p>
+          </div>
+          <div class="cardBg round-xl p-4 app-shadow text-center">
+            <div class="text-4xl">🌤️</div>
+            <p class="mt-2 font-medium">揀選涼爽時段</p>
+          </div>
+        </div>
+        <div class="px-4 mt-5">
+          <button class="w-full py-4 bg-softGreen hover:bg-darkGreen text-white font-bold text-lg round-xl transition-all">
+            設定天氣提示
+          </button>
+        </div>
+        <div class="mb-4"></div>
+      </div>
+      <nav class="bottom-nav p-3 grid grid-cols-4 gap-1 bg-white/40">
+        <div onclick="switchPage('page-home')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-home text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">首頁</p>
+        </div>
+        <div onclick="switchPage('page-vr-companion')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-map text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">地圖</p>
+        </div>
+        <div onclick="switchPage('page-reward')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-gift text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">獎勵</p>
+        </div>
+        <div onclick="switchPage('page-profile')" class="text-center py-2 cursor-pointer">
+          <i class="fa fa-user text-gray-500 text-xl"></i>
+          <p class="text-xs mt-1">我的</p>
+        </div>
+      </nav>
+    </div>
+
+  </div>
+
+  <script>
+    function switchPage(pageId){
+      document.querySelectorAll('.page').forEach(p=>{
+        p.classList.remove('active');
+      })
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    // 簡單模擬實時天氣更新（每10秒切換一次示範）
+    const weatherList = [
+      {icon:"☀️",text:"26°C 晴朗"},
+      {icon:"⛅",text:"24°C 多雲"},
+      {icon:"🌧️",text:"21°C 微雨"}
+    ];
+    let weatherIdx = 0;
+    function updateWeatherAlert(){
+      const weatherEl = document.querySelector("#page-home header .bg-white\\/90");
+      const item = weatherList[weatherIdx];
+      weatherEl.innerHTML = `<span>${item.icon}</span><span class="text-sm font-medium">${item.text}</span>`;
+      weatherIdx = (weatherIdx + 1) % weatherList.length;
+    }
+    setInterval(updateWeatherAlert,10000);
+  </script>
+</body>
+</html>
