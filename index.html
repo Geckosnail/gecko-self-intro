@@ -168,6 +168,7 @@
     header {
       position: relative;
       overflow: hidden;
+      scroll-margin-top: 74px;
       padding: 54px 0 40px;
       background:
         radial-gradient(35% 45% at 8% 18%, rgba(255, 211, 110, .4), transparent 70%),
@@ -298,7 +299,7 @@
     }
 
     /* ---------- Sections ---------- */
-    section { padding: 76px 0; position: relative; }
+    section { padding: 76px 0; position: relative; scroll-margin-top: 74px; }
     .section-head { margin-bottom: 30px; }
     .kicker {
       display: inline-block;
@@ -387,6 +388,286 @@
     .mini:hover { transform: rotate(-2deg) scale(1.02); background: var(--gecko-soft); }
     .mini .emoji { font-size: 1.5rem; }
     .mini small { display: block; color: var(--muted); font-weight: 600; }
+
+    /* ---------- Gecko 星球 ---------- */
+    #planet { padding: 70px 0 58px; overflow: hidden; }
+    #planet .section-head { text-align: center; }
+    .planet-intro { max-width: 620px; margin: 12px auto 0; color: var(--muted); font-size: .98rem; }
+
+    .planet-stage {
+      --rx: 0deg; --ry: 0deg; --mx: 32%; --my: 28%;
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 88px 0 46px;
+      perspective: 1100px;
+      touch-action: pan-y;
+    }
+    .planet-stage::before {
+      content: "";
+      position: absolute;
+      width: min(680px, 118vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, rgba(255, 243, 214, .9), rgba(226, 246, 231, .65) 45%, rgba(239, 232, 255, .35) 62%, transparent 74%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .planet-float {
+      position: relative;
+      width: min(560px, 76vw);
+      aspect-ratio: 1;
+      z-index: 1;
+      animation: planetBob 7s ease-in-out infinite;
+    }
+    .planet-ring {
+      position: absolute;
+      left: -19%; top: 31%;
+      width: 138%; height: 38%;
+      border-radius: 50%;
+      border: 8px solid #ffe0a0;
+      box-shadow: 0 0 0 2.5px rgba(63, 74, 60, .55), inset 0 0 0 2.5px rgba(63, 74, 60, .55);
+      transform: rotate(-14deg);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .planet-orbit {
+      position: absolute;
+      inset: -13%;
+      border-radius: 50%;
+      border: 2px dashed rgba(63, 74, 60, .22);
+      animation: orbitSpin 30s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orbit-moon {
+      position: absolute;
+      top: -20px; left: 50%;
+      font-size: 1.9rem;
+      line-height: 1;
+      animation: orbitCounter 30s linear infinite;
+    }
+    .planet {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid var(--ink);
+      background: radial-gradient(circle at 30% 26%, #e6fbf0 0%, #b6ebc8 22%, #7ed3a0 52%, #48a97c 80%, #2f7f5d 100%);
+      box-shadow:
+        inset -30px -38px 70px rgba(18, 66, 42, .45),
+        inset 20px 22px 50px rgba(255, 255, 255, .35),
+        0 34px 70px rgba(70, 140, 100, .32);
+      transform: rotateX(var(--rx)) rotateY(var(--ry));
+      transform-style: preserve-3d;
+      transition: transform .16s ease-out;
+      will-change: transform;
+      z-index: 2;
+    }
+    .land {
+      position: absolute;
+      border: 2.5px solid rgba(63, 74, 60, .7);
+      box-shadow: inset 0 -4px 0 rgba(63, 74, 60, .12);
+      opacity: .95;
+      pointer-events: none;
+    }
+    .land.l1 { left: 9%; top: 21%; width: 31%; height: 24%; background: var(--yellow-soft); border-radius: 62% 38% 46% 54% / 55% 48% 52% 45%; transform: rotate(-10deg); }
+    .land.l2 { left: 45%; top: 8%; width: 32%; height: 23%; background: var(--pink-soft); border-radius: 44% 56% 62% 38% / 52% 44% 56% 48%; transform: rotate(7deg); }
+    .land.l3 { left: 52%; top: 42%; width: 39%; height: 30%; background: var(--purple-soft); border-radius: 58% 42% 38% 62% / 48% 58% 42% 52%; transform: rotate(-5deg); }
+    .land.l4 { left: 8%; top: 48%; width: 33%; height: 28%; background: var(--blue-soft); border-radius: 48% 52% 60% 40% / 58% 46% 54% 42%; transform: rotate(9deg); }
+    .land.l5 { left: 27%; top: 71%; width: 38%; height: 22%; background: var(--yellow-soft); border-radius: 55% 45% 52% 48% / 60% 52% 48% 40%; transform: rotate(-4deg); }
+    .land.l6 { left: 66%; top: 69%; width: 23%; height: 20%; background: var(--pink-soft); border-radius: 50% 50% 44% 56% / 55% 45% 55% 45%; transform: rotate(8deg); }
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, .85);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .cloud.c1 { left: 14%; top: 11%; width: 56px; height: 16px; box-shadow: 16px -9px 0 -2px rgba(255, 255, 255, .85), 32px 2px 0 -4px rgba(255, 255, 255, .85); opacity: .9; animation: cloudDrift 9s ease-in-out infinite; }
+    .cloud.c2 { left: 55%; top: 34%; width: 46px; height: 13px; box-shadow: 12px -7px 0 -2px rgba(255, 255, 255, .8); opacity: .7; animation: cloudDrift 11s ease-in-out infinite reverse; }
+    .cloud.c3 { left: 28%; top: 56%; width: 42px; height: 12px; opacity: .55; animation: cloudDrift 13s ease-in-out infinite; }
+    .planet-shine {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .18) 16%, transparent 38%),
+        radial-gradient(circle at 26% 22%, rgba(255, 255, 255, .55) 0%, transparent 30%);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .planet-pins { position: absolute; inset: 0; z-index: 5; }
+    .pin {
+      position: absolute;
+      left: var(--x); top: var(--y);
+      transform: translate(-50%, -50%);
+      background: none; border: 0; padding: 0; margin: 0;
+      cursor: pointer;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pin-dot {
+      position: relative;
+      width: 46px; height: 46px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-size: 1.2rem;
+      line-height: 1;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .pin-dot::before {
+      content: "";
+      position: absolute; inset: -9px;
+      border-radius: 50%;
+      border: 2px dashed rgba(63, 74, 60, .45);
+      animation: pinPulse 2.6s ease-out infinite;
+    }
+    .pin:hover .pin-dot, .pin:focus-visible .pin-dot {
+      transform: scale(1.14) rotate(-8deg);
+      box-shadow: 5px 5px 0 var(--ink);
+      background: var(--yellow-soft);
+    }
+    .pin:focus-visible { outline: none; }
+    .pin:focus-visible .pin-dot { outline: 3px solid var(--purple); outline-offset: 3px; }
+    .pin-label {
+      position: absolute; left: 50%; top: calc(100% + 8px);
+      transform: translateX(-50%) translateY(-4px);
+      background: var(--ink); color: #fff;
+      font-size: .74rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; white-space: nowrap;
+      opacity: 0; pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+      z-index: 8;
+    }
+    .pin:hover .pin-label, .pin:focus-visible .pin-label { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .planet-gecko {
+      position: absolute;
+      right: -34px; top: -36px;
+      width: 98px; height: 98px;
+      z-index: 6;
+      transform: rotate(12deg);
+      filter: drop-shadow(0 4px 0 rgba(63, 74, 60, .18));
+      animation: float 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .planet-star { position: absolute; font-size: 1.5rem; color: var(--yellow); z-index: 3; animation: twinkle 3s ease-in-out infinite; pointer-events: none; text-shadow: 0 2px 0 rgba(63, 74, 60, .25); }
+    .planet-star.s1 { left: 7%; top: 16%; }
+    .planet-star.s2 { right: 8%; top: 22%; animation-delay: -1s; font-size: 1.1rem; }
+    .planet-star.s3 { left: 12%; bottom: 14%; animation-delay: -2s; font-size: 1.2rem; }
+    .planet-star.s4 { right: 14%; bottom: 18%; animation-delay: -.5s; }
+    .planet-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; position: relative; z-index: 2; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: #fff;
+      box-shadow: 3px 3px 0 var(--ink);
+      font-family: inherit; font-size: .84rem; font-weight: 800; color: var(--ink);
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .chip:hover { transform: translate(-2px, -2px) rotate(-2deg); box-shadow: 5px 5px 0 var(--ink); background: var(--yellow-soft); }
+    .chip:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+    .planet-hint { text-align: center; margin-top: 16px; font-size: .84rem; color: var(--muted); }
+
+    /* ---------- 星球地點詳情卡 ---------- */
+    .part-modal {
+      position: fixed; inset: 0; z-index: 120;
+      display: none; align-items: center; justify-content: center;
+      padding: 22px;
+      background: rgba(28, 42, 30, .78);
+    }
+    .part-modal.open { display: flex; }
+    .part-card {
+      position: relative;
+      width: min(480px, 100%);
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--cream);
+      border: 3px solid var(--ink);
+      border-radius: 32px;
+      box-shadow: 10px 10px 0 rgba(63, 74, 60, .95);
+      padding: 30px 26px 26px;
+      text-align: center;
+      animation: popIn .28s cubic-bezier(.2, 1.4, .5, 1);
+    }
+    .part-tape { left: 43%; background: rgba(255, 211, 110, .85); border-color: rgba(180, 140, 60, .3); }
+    .part-close {
+      position: absolute; top: 12px; right: 14px;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: #fff; border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 1.2rem; font-weight: 900; cursor: pointer;
+      display: grid; place-items: center;
+      font-family: inherit; color: var(--ink);
+      z-index: 2;
+    }
+    .part-close:hover { background: var(--pink-soft); transform: rotate(-6deg); }
+    .part-emoji {
+      width: 78px; height: 78px; margin: 0 auto 12px;
+      display: grid; place-items: center;
+      font-size: 2.2rem;
+      background: var(--gecko-soft);
+      border: 3px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: 5px 5px 0 var(--ink);
+      transform: rotate(-4deg);
+    }
+    .part-kicker {
+      display: inline-block;
+      font-size: .7rem; font-weight: 900; letter-spacing: .1em;
+      color: var(--gecko-deep);
+      background: var(--gecko-soft);
+      border: 2px solid var(--gecko-deep);
+      border-radius: 999px;
+      padding: 2px 12px;
+      margin-bottom: 8px;
+    }
+    .part-card h3 { font-size: 1.5rem; font-weight: 900; margin-bottom: 8px; }
+    .part-card > p { color: var(--muted); font-size: .95rem; margin-bottom: 16px; }
+    .part-list { list-style: none; text-align: left; display: grid; gap: 8px; margin-bottom: 20px; }
+    .part-list li {
+      position: relative;
+      padding: 9px 14px 9px 38px;
+      background: #fff;
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .part-list li::before { content: "🐾"; position: absolute; left: 12px; top: 8px; font-size: .9rem; }
+    .part-go { cursor: pointer; }
+
+    @keyframes planetBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+    @keyframes orbitSpin { to { transform: rotate(360deg); } }
+    @keyframes orbitCounter { to { transform: rotate(-360deg); } }
+    @keyframes pinPulse { 0% { transform: scale(.86); opacity: .8; } 70%, 100% { transform: scale(1.25); opacity: 0; } }
+    @keyframes cloudDrift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(10px); } }
+    @keyframes twinkle { 0%, 100% { opacity: .35; transform: scale(.85) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(18deg); } }
+    @keyframes popIn { 0% { opacity: 0; transform: translateY(18px) scale(.92) rotate(-2deg); } 100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); } }
+
+    @media (max-width: 900px) {
+      .planet-stage { padding: 64px 0 36px; }
+      .planet-float { width: min(470px, 78vw); }
+      .planet-gecko { width: 78px; height: 78px; right: -22px; top: -28px; }
+    }
+    @media (max-width: 600px) {
+      #planet { padding: 54px 0 46px; }
+      .planet-stage { padding: 52px 0 30px; }
+      .planet-float { width: min(360px, 80vw); }
+      .pin-dot { width: 38px; height: 38px; font-size: 1rem; border-width: 2px; box-shadow: 2px 2px 0 var(--ink); }
+      .pin-dot::before { inset: -6px; }
+      .pin-label { font-size: .68rem; top: calc(100% + 4px); padding: 2px 8px; }
+      .planet-gecko { width: 60px; height: 60px; right: -12px; top: -20px; }
+      .planet-star.s1, .planet-star.s4 { display: none; }
+      .planet-star { font-size: 1.1rem; }
+      .orbit-moon { font-size: 1.4rem; top: -14px; }
+      .chip { padding: 6px 12px; font-size: .78rem; }
+      .part-card { padding: 26px 18px 20px; }
+    }
 
     /* ---------- 畫廊 ---------- */
     .art-intro { max-width: 780px; color: var(--muted); margin-bottom: 26px; }
@@ -593,6 +874,7 @@
       <div class="logo"><svg class="gecko-icon logo-gecko" aria-hidden="true"><use href="#gecko-face"/></svg><span>Gecko<span class="dot">.</span></span></div>
       <div class="nav-links">
         <a href="#works">作品</a>
+        <a href="#planet">星球</a>
         <a href="#art">畫作</a>
         <a href="#blender">3D</a>
         <a href="#about">關於我</a>
@@ -668,6 +950,58 @@
   </header>
 
   <main>
+    <section id="planet">
+      <div class="wrap reveal">
+        <div class="section-head">
+          <span class="kicker">EXPLORE MY LITTLE WORLD</span>
+          <h2 class="title">🪐 我的 Gecko 星球</h2>
+          <p class="planet-intro">把滑鼠移到星球上輕輕推一推，它會跟著你轉喔。星球上每個小標記都是我的一部分——點一下，登陸看看詳細內容！</p>
+        </div>
+        <div class="planet-stage" id="planet-stage">
+          <span class="planet-star s1" aria-hidden="true">✦</span>
+          <span class="planet-star s2" aria-hidden="true">✦</span>
+          <span class="planet-star s3" aria-hidden="true">✦</span>
+          <span class="planet-star s4" aria-hidden="true">✦</span>
+          <div class="planet-float">
+            <span class="planet-ring" aria-hidden="true"></span>
+            <div class="planet-orbit" aria-hidden="true"><span class="orbit-moon">🌙</span></div>
+            <div class="planet" id="planet">
+              <span class="land l1"></span>
+              <span class="land l2"></span>
+              <span class="land l3"></span>
+              <span class="land l4"></span>
+              <span class="land l5"></span>
+              <span class="land l6"></span>
+              <span class="cloud c1"></span>
+              <span class="cloud c2"></span>
+              <span class="cloud c3"></span>
+              <span class="planet-shine"></span>
+              <div class="planet-pins">
+                <button class="pin" type="button" data-part="works" style="--x: 24%; --y: 28%;" aria-label="作品小櫥窗"><span class="pin-dot">🧺</span><span class="pin-label">作品小櫥窗</span></button>
+                <button class="pin" type="button" data-part="about" style="--x: 61%; --y: 21%;" aria-label="關於我這隻壁虎"><span class="pin-dot">🦎</span><span class="pin-label">關於我這隻壁虎</span></button>
+                <button class="pin" type="button" data-part="contact" style="--x: 50%; --y: 47%;" aria-label="打招呼基地"><span class="pin-dot">💌</span><span class="pin-label">打招呼基地</span></button>
+                <button class="pin" type="button" data-part="experience" style="--x: 76%; --y: 56%;" aria-label="爬過的小足跡"><span class="pin-dot">🐾</span><span class="pin-label">爬過的小足跡</span></button>
+                <button class="pin" type="button" data-part="art" style="--x: 25%; --y: 61%;" aria-label="畫作星球"><span class="pin-dot">🎨</span><span class="pin-label">畫作星球</span></button>
+                <button class="pin" type="button" data-part="blender" style="--x: 71%; --y: 76%;" aria-label="3D 小物基地"><span class="pin-dot">🧊</span><span class="pin-label">3D 小物基地</span></button>
+                <button class="pin" type="button" data-part="skills" style="--x: 46%; --y: 80%;" aria-label="壁虎超能力"><span class="pin-dot">✨</span><span class="pin-label">壁虎超能力</span></button>
+              </div>
+            </div>
+            <svg class="gecko-icon planet-gecko" aria-hidden="true"><use href="#gecko-full"/></svg>
+          </div>
+        </div>
+        <div class="planet-chips" aria-label="星球上的地點">
+          <button class="chip" type="button" data-part="works">🧺 作品小櫥窗</button>
+          <button class="chip" type="button" data-part="about">🦎 關於我</button>
+          <button class="chip" type="button" data-part="art">🎨 畫作</button>
+          <button class="chip" type="button" data-part="blender">🧊 3D 小物</button>
+          <button class="chip" type="button" data-part="experience">🐾 爬過的路</button>
+          <button class="chip" type="button" data-part="skills">✨ 超能力</button>
+          <button class="chip" type="button" data-part="contact">💌 打招呼</button>
+        </div>
+        <p class="planet-hint">💡 點星球上的小標記，或按上面的地點按鈕，都可以登陸看詳細內容</p>
+      </div>
+    </section>
+
     <section id="about">
       <div class="wrap reveal about-box">
         <svg class="gecko-icon about-gecko" aria-hidden="true"><use href="#gecko-full"/></svg>
@@ -888,6 +1222,19 @@
     <div class="cap"></div>
   </div>
 
+  <div class="part-modal" id="part-modal" role="dialog" aria-modal="true" aria-labelledby="part-title" aria-hidden="true">
+    <div class="part-card">
+      <span class="tape part-tape" aria-hidden="true"></span>
+      <button class="part-close" type="button" aria-label="關閉">×</button>
+      <div class="part-emoji" id="part-emoji">🦎</div>
+      <span class="part-kicker" id="part-kicker">GECKO PLANET</span>
+      <h3 id="part-title">星球地點</h3>
+      <p id="part-desc"></p>
+      <ul class="part-list" id="part-list"></ul>
+      <a class="btn pink part-go" id="part-go" href="#about">登陸這一區 ↓</a>
+    </div>
+  </div>
+
   <script src="liquid-glass/html2canvas.min.js"></script>
   <script src="liquid-glass/container.js"></script>
   <script src="liquid-glass/button.js"></script>
@@ -982,6 +1329,139 @@
       }, { passive: true });
       card.addEventListener('touchend', () => { stop(); img.src = frameName(0); });
     });
+
+    /* Gecko 星球：滑鼠推動星球 + 地點詳情卡 */
+    (function initPlanet() {
+      const stage = document.getElementById('planet-stage');
+      const planet = document.getElementById('planet');
+      const modal = document.getElementById('part-modal');
+      if (!stage || !planet || !modal) return;
+
+      const PLANET_PARTS = {
+        works: {
+          emoji: '🧺', kicker: 'WORKS', title: '作品小櫥窗',
+          desc: '我親手爬出來的小東西都住在這片黃色大陸上，點開就能玩。',
+          items: [
+            'Neighbourhood Go — 社群探索互動小專案',
+            'Cartoon Characters — Python 可愛角色繪圖',
+            'Solar Tracking Pulse — 3D 光影動畫實驗',
+            '數學互動工具 — Polygon / Sequence / Angle'
+          ],
+          href: '#works', cta: '登陸作品區 ↓'
+        },
+        about: {
+          emoji: '🦎', kicker: 'ABOUT ME', title: '關於我這隻壁虎',
+          desc: 'Gek gek！我是一隻在香港大學 BSc(I&T) 一年級窗邊曬太陽的小壁虎，也是英華女學校數學隊的教練。腳趾有點黏，腦袋更黏新點子。',
+          items: ['香港大學 · BSc(I&T) 一年級', '英華女學校 · 數學隊教練', '在香港出生、長大、爬來爬去'],
+          href: '#about', cta: '爬去關於我 ↓'
+        },
+        art: {
+          emoji: '🎨', kicker: 'PROCREATE ART', title: '畫作星球',
+          desc: '誰說壁虎只會爬程式？我也會用 Procreate 把腦海裡的畫面一筆一筆黏出來。',
+          items: ['彩虹下的兩個人', '聖夜讀書', '聖誕與小鹿', '霓虹城市', 'Be Merry and Shine 聖誕卡'],
+          href: '#art', cta: '去看畫作 ↓'
+        },
+        blender: {
+          emoji: '🧊', kicker: 'BLENDER 3D', title: '3D 小物基地',
+          desc: '在 Blender 裡慢慢捏出來的立體小東西，把滑鼠移上去就會自己轉圈圈。',
+          items: ['藍結兔子 · 24 幀 360°', '毛茸小熊 · 24 幀 360°', '魔法瓶 · 24 幀 360°', '聖誕雪花球 · 24 幀 360°'],
+          href: '#blender', cta: '去玩 3D 小物 ↓'
+        },
+        experience: {
+          emoji: '🐾', kicker: 'MY WALL TRAIL', title: '爬過的小足跡',
+          desc: '從中學到大學、從課室到數學隊，一路爬過來留下的腳印都在這條紫色山脈上。',
+          items: ['2026 — 現在：香港大學 BSc(I&T) 一年級', '現在：英華女學校數學隊教練', '一直都在：自學與做小專案'],
+          href: '#experience', cta: '看我的足跡 ↓'
+        },
+        skills: {
+          emoji: '✨', kicker: 'SUPERPOWERS', title: '壁虎超能力',
+          desc: '寫程式、玩數學、一直好奇——這是我最得意的三種看家本領。',
+          items: ['寫程式：Python、網頁開發', '數學：邏輯推理與解題', '一直好奇：新工具、新領域、新想法'],
+          href: '#skills', cta: '看我的超能力 ↓'
+        },
+        contact: {
+          emoji: '💌', kicker: 'SAY GEK GEK', title: '打招呼基地',
+          desc: '有點子、有問題，或者只是想說聲嗨？我都會很開心，慢慢爬過來找我也行！',
+          items: ['寄電郵給我', 'GitHub（待填）', 'LinkedIn（待填）'],
+          href: '#contact', cta: '去打招呼 ↓'
+        }
+      };
+
+      /* --- 滑鼠 / 手指推動星球 --- */
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      stage.addEventListener('pointermove', event => {
+        if (reduced) return;
+        const rect = stage.getBoundingClientRect();
+        const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+        const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+        stage.style.setProperty('--mx', ((nx + 1) * 50).toFixed(1) + '%');
+        stage.style.setProperty('--my', ((ny + 1) * 50).toFixed(1) + '%');
+        planet.style.setProperty('--rx', (-ny * 12).toFixed(2) + 'deg');
+        planet.style.setProperty('--ry', (nx * 18).toFixed(2) + 'deg');
+      });
+      stage.addEventListener('pointerleave', () => {
+        stage.style.setProperty('--mx', '32%');
+        stage.style.setProperty('--my', '28%');
+        planet.style.setProperty('--rx', '0deg');
+        planet.style.setProperty('--ry', '0deg');
+      });
+
+      /* --- 地點詳情卡 --- */
+      const emojiEl = document.getElementById('part-emoji');
+      const kickerEl = document.getElementById('part-kicker');
+      const titleEl = document.getElementById('part-title');
+      const descEl = document.getElementById('part-desc');
+      const listEl = document.getElementById('part-list');
+      const goEl = document.getElementById('part-go');
+      const closeEl = modal.querySelector('.part-close');
+      let lastFocus = null;
+
+      function openPart(key) {
+        const part = PLANET_PARTS[key];
+        if (!part) return;
+        emojiEl.textContent = part.emoji;
+        kickerEl.textContent = part.kicker;
+        titleEl.textContent = part.title;
+        descEl.textContent = part.desc;
+        listEl.innerHTML = '';
+        part.items.forEach(text => {
+          const li = document.createElement('li');
+          li.textContent = text;
+          listEl.appendChild(li);
+        });
+        goEl.setAttribute('href', part.href);
+        goEl.textContent = part.cta;
+        lastFocus = document.activeElement;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeEl.focus();
+      }
+      function closePart() {
+        if (!modal.classList.contains('open')) return;
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+
+      document.querySelectorAll('[data-part]').forEach(el => {
+        el.addEventListener('click', () => openPart(el.dataset.part));
+      });
+      modal.addEventListener('click', event => {
+        if (event.target === modal || event.target.classList.contains('part-close')) closePart();
+      });
+      goEl.addEventListener('click', event => {
+        event.preventDefault();
+        const target = document.querySelector(goEl.getAttribute('href'));
+        closePart();
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closePart();
+      });
+    })();
 
     /* Liquid Glass JS — 導覽列 / 首頁按鈕 / 作品標籤 / 回到頂端 */
     (function initLiquidGlass() {
